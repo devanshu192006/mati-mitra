@@ -1,0 +1,28 @@
+{
+  "placeholderImages": [
+    {
+      "id": "user-avatar",
+      "description": "Placeholder for user avatar, showing a farmer",
+      "imageUrl": "https://images.unsplash.com/photo-1628196168649-9c1782293a1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjBmYXJtZXJ8ZW58MHx8fHwxNzYxODYxMjYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indian farmer"
+    },
+    {
+      "id": "satellite-map",
+      "description": "Placeholder for satellite map view of a farm",
+      "imageUrl": "https://images.unsplash.com/photo-1646529877586-eddfee2804bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzYXRlbGxpdGUlMjBmYXJtfGVufDB8fHx8MTc2MTc2ODU1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "satellite farm"
+    },
+    {
+      "id": "default-crop",
+      "description": "Placeholder for a crop image before upload",
+      "imageUrl": "https://images.unsplash.com/photo-1665645215287-aedd0fd6e3cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwbGFudCUyMGxlYWZ8ZW58MHx8fHwxNzYxNzEyNTE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "plant leaf"
+    },
+    {
+      "id": "recommendation-bg",
+      "description": "Background image for the crop recommendation card showing a farmer in a field",
+      "imageUrl": "https://images.unsplash.com/photo-1625246333126-47001dd141de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmYXJtZSUyMGNyb3BzfGVufDB8fHx8MTc2MTg2MTM3OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farm crops"
+    }
+  ]
+}

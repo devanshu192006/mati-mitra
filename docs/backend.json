@@ -1,0 +1,285 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Represents a user's profile information.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user (matches Firebase Auth UID)."
+        },
+        "mobileNumber": {
+          "type": "string",
+          "description": "User's mobile number, used for login."
+        },
+        "name": {
+          "type": "string",
+          "description": "User's full name."
+        },
+        "stateName": {
+            "type": "string",
+            "description": "State where the user resides."
+        },
+        "districtName": {
+            "type": "string",
+            "description": "District where the user resides."
+        },
+        "villageName": {
+            "type": "string",
+            "description": "Village where the user resides."
+        },
+        "pincode": {
+            "type": "string",
+            "description": "Pincode of the user's location."
+        },
+        "farmSize": {
+            "type": "string",
+            "description": "Size of the user's farm in acres."
+        },
+        "soilNature": {
+            "type": "string",
+            "description": "Description of the soil nature on the farm."
+        },
+        "seeds": {
+            "type": "string",
+            "description": "Types of seeds planted in the field."
+        }
+      },
+      "required": ["id", "mobileNumber", "name"]
+    },
+    "Farm": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Farm",
+      "type": "object",
+      "description": "Represents a farm owned or managed by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the farm."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Farm)"
+        },
+        "location": {
+          "type": "string",
+          "description": "Geographic location of the farm (e.g., coordinates)."
+        },
+        "soilData": {
+          "type": "string",
+          "description": "Data about the soil composition and properties."
+        },
+        "cropType": {
+          "type": "string",
+          "description": "The type of crop being grown on the farm."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "location",
+        "soilData"
+      ]
+    },
+    "Recommendation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Recommendation",
+      "type": "object",
+      "description": "Represents an AI-driven crop recommendation.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the recommendation."
+        },
+        "farmId": {
+          "type": "string",
+          "description": "Reference to Farm. (Relationship: Farm 1:N Recommendation)"
+        },
+        "cropRecommendation": {
+          "type": "string",
+          "description": "The recommended crop type."
+        },
+        "plantingInstructions": {
+          "type": "string",
+          "description": "Detailed planting instructions from AI."
+        },
+        "dateIssued": {
+          "type": "string",
+          "description": "Date the recommendation was issued.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "farmId",
+        "cropRecommendation"
+      ]
+    },
+    "Alert": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Alert",
+      "type": "object",
+      "description": "Represents a real-time weather or pest alert.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the alert."
+        },
+        "farmId": {
+          "type": "string",
+          "description": "Reference to Farm. (Relationship: Farm 1:N Alert)"
+        },
+        "alertType": {
+          "type": "string",
+          "description": "Type of alert (e.g., weather, pest)."
+        },
+        "alertMessage": {
+          "type": "string",
+          "description": "Detailed alert message."
+        },
+        "dateIssued": {
+          "type": "string",
+          "description": "Date the alert was issued.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "farmId",
+        "alertType",
+        "alertMessage"
+      ]
+    },
+    "HealthAnalytic": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "HealthAnalytic",
+      "type": "object",
+      "description": "Represents satellite-derived health analytics for a plot of land.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the health analytic."
+        },
+        "farmId": {
+          "type": "string",
+          "description": "Reference to Farm. (Relationship: Farm 1:N HealthAnalytic)"
+        },
+        "satelliteData": {
+          "type": "string",
+          "description": "Raw satellite data used for the analysis."
+        },
+        "healthIndex": {
+          "type": "number",
+          "description": "Calculated health index based on satellite data."
+        },
+        "dateAnalyzed": {
+          "type": "string",
+          "description": "Date the analysis was performed.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "farmId",
+        "satelliteData",
+        "healthIndex"
+      ]
+    },
+    "Village": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Village",
+      "type": "object",
+      "description": "Represents a village where users are located.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the village."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the village."
+        },
+        "location": {
+          "type": "string",
+          "description": "Geographic location of the village (e.g., coordinates)."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "location"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profiles. Path-based ownership."
+        }
+      },
+      {
+        "path": "/users/{userId}/farms/{farmId}",
+        "definition": {
+          "entityName": "Farm",
+          "schema": {
+            "$ref": "#/backend/entities/Farm"
+          },
+          "description": "Stores farm details for each user. Includes denormalized 'userId' for authorization independence."
+        }
+      },
+      {
+        "path": "/users/{userId}/farms/{farmId}/recommendations/{recommendationId}",
+        "definition": {
+          "entityName": "Recommendation",
+          "schema": {
+            "$ref": "#/backend/entities/Recommendation"
+          },
+          "description": "Stores crop recommendations for each farm. Includes denormalized 'userId' and 'farmId' for authorization independence."
+        }
+      },
+      {
+        "path": "/users/{userId}/farms/{farmId}/alerts/{alertId}",
+        "definition": {
+          "entityName": "Alert",
+          "schema": {
+            "$ref": "#/backend/entities/Alert"
+          },
+          "description": "Stores alerts for each farm. Includes denormalized 'userId' and 'farmId' for authorization independence."
+        }
+      },
+      {
+        "path": "/users/{userId}/farms/{farmId}/healthAnalytics/{healthAnalyticId}",
+        "definition": {
+          "entityName": "HealthAnalytic",
+          "schema": {
+            "$ref": "#/backend/entities/HealthAnalytic"
+          },
+          "description": "Stores health analytics for each farm. Includes denormalized 'userId' and 'farmId' for authorization independence."
+        }
+      },
+      {
+        "path": "/villages/{villageId}",
+        "definition": {
+          "entityName": "Village",
+          "schema": {
+            "$ref": "#/backend/entities/Village"
+          },
+          "description": "Stores village information.  No specific ownership, globally accessible."
+        }
+      }
+    ]
+  }
+}
